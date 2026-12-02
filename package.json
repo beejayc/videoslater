@@ -1,0 +1,17 @@
+{
+  "name": "videoslater",
+  "version": "0.1.0",
+  "description": "Open-source AI Agent Skill that turns any educational science topic into a 60-second 16:9 motion-graphics explainer video.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "init-project": "node skills/videoslater/scripts/init_project.mjs",
+    "contact-sheet": "node skills/videoslater/scripts/contact_sheet.mjs",
+    "render": "node skills/videoslater/scripts/render.mjs",
+    "setup-tts": "python3 skills/videoslater/scripts/setup_tts.py"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "three": "^0.187.0"
+  }
+}

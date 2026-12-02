@@ -1,0 +1,76 @@
+{
+  "title": "How CRISPR-Cas9 Finds and Edits DNA",
+  "preset": "kurzgesagt-pop",
+  "level": "high-school",
+  "fps": 30,
+  "voice": "af_heart",
+  "rigor_notes": [
+    "CRISPR-Cas9 requires a short PAM sequence (such as NGG) adjacent to the target before unwinding DNA and checking guide RNA complementarity.",
+    "Cas9 itself only makes a precise double-strand cut; the cell's own repair pathways (NHEJ or Homology-Directed Repair with a donor template) perform the actual genetic edit."
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "title": "Act 1A: Inside the Living Nucleus",
+      "narration": "Deep inside every cell lies a three-billion-letter instruction manual called DNA. What if a single typo causes disease, and you could edit just that one letter?",
+      "pause_after": 0.45,
+      "sfx": [
+        { "type": "swell", "offset": 0.0, "gain": 0.9 },
+        { "type": "chime", "offset": 0.5, "gain": 0.65 }
+      ]
+    },
+    {
+      "id": "anchor",
+      "title": "Act 1B: The Needle in a Haystack",
+      "narration": "Meet CRISPR-Cas9, a bacterial defense system repurposed into molecular GPS and scissors. Finding one target sequence in billions of base pairs takes pinpoint navigation.",
+      "pause_after": 0.45,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.8 },
+        { "type": "pop", "offset": 2.4, "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "mechanism_1",
+      "title": "Act 2A: Guide RNA & PAM Lock",
+      "narration": "Scientists load the Cas9 protein with a custom strip of guide RNA. Gliding along the helix, Cas9 locks onto a short PAM beacon, unzips the double strand, and checks for an exact letter-for-letter match.",
+      "pause_after": 0.45,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.8 },
+        { "type": "tick", "offset": 4.2, "gain": 0.85 },
+        { "type": "spark", "offset": 7.5, "gain": 0.8 }
+      ]
+    },
+    {
+      "id": "mechanism_2",
+      "title": "Act 2B: The Molecular Snip",
+      "narration": "Once all twenty letters snap into place, Cas9 shifts shape and activates two built-in blades. In a single crisp snap, it cuts cleanly through both strands of the DNA.",
+      "pause_after": 0.5,
+      "sfx": [
+        { "type": "swell", "offset": 0.4, "gain": 0.8 },
+        { "type": "spark", "offset": 4.8, "gain": 1.0 },
+        { "type": "pop", "offset": 5.1, "gain": 0.95 }
+      ]
+    },
+    {
+      "id": "payoff",
+      "title": "Act 3A: Cellular Repair & Rewrite",
+      "narration": "Now the cell's own repair crew rushes in. By supplying a healthy template strand, scientists guide the cell to weave in corrected DNA, sealing the helix back together.",
+      "pause_after": 0.45,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.8 },
+        { "type": "spark", "offset": 4.4, "gain": 0.9 },
+        { "type": "chime", "offset": 6.8, "gain": 0.75 }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Act 3B: Precision Code of Life",
+      "narration": "CRISPR does not guess. It reads the code of life, and rewrites it with molecular precision.",
+      "pause_after": 1.1,
+      "sfx": [
+        { "type": "chime", "offset": 0.2, "gain": 0.9 },
+        { "type": "swell", "offset": 2.4, "gain": 0.65 }
+      ]
+    }
+  ]
+}

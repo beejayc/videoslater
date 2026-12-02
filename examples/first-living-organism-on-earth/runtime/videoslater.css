@@ -1,0 +1,320 @@
+/* VideoSlater — 16:9 (1920x1080) Motion Graphics Runtime Styles (MIT) */
+
+:root {
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --safe-x: 110px;
+  --safe-y: 72px;
+
+  /* Default: kurzgesagt-pop */
+  --bg: #0b1026;
+  --bg-2: #151e42;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(20, 28, 62, 0.88);
+  --ink: #f7f9ff;
+  --ink-muted: #b6c2e2;
+  --accent-1: #ff5d8f;
+  --accent-2: #ffd166;
+  --accent-3: #38e4ae;
+  --accent-4: #4cc9f0;
+  --stroke: rgba(255, 255, 255, 0.16);
+  --grain-opacity: 0.045;
+
+  --font-display: "Avenir Next", "Montserrat", "DejaVu Sans", "Liberation Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "DejaVu Sans", "Liberation Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
+}
+
+/* Preset 1: Kurzgesagt Pop — vibrant flat cosmic vector */
+[data-preset="kurzgesagt-pop"] {
+  --bg: #0b1026;
+  --bg-2: #18234d;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(15, 22, 52, 0.9);
+  --ink: #f8faff;
+  --ink-muted: #b8c5e6;
+  --accent-1: #ff5d8f;
+  --accent-2: #ffd166;
+  --accent-3: #38e4ae;
+  --accent-4: #4cc9f0;
+  --stroke: rgba(255, 255, 255, 0.18);
+  --grain-opacity: 0.04;
+}
+
+/* Preset 2: Vox Editorial — warm tactile data journalism */
+[data-preset="vox-editorial"] {
+  --bg: #f6f1e7;
+  --bg-2: #ebe3d3;
+  --surface: rgba(25, 25, 28, 0.06);
+  --surface-strong: rgba(246, 241, 231, 0.94);
+  --ink: #1b1d22;
+  --ink-muted: #555a66;
+  --accent-1: #e63946;
+  --accent-2: #f4a261;
+  --accent-3: #2a9d8f;
+  --accent-4: #264653;
+  --stroke: rgba(27, 29, 34, 0.16);
+  --grain-opacity: 0.06;
+  --font-display: "Georgia", "DejaVu Serif", "Liberation Serif", serif;
+}
+
+/* Preset 3: Chalk Cosmos — deep slate, luminous physics & astronomy */
+[data-preset="chalk-cosmos"] {
+  --bg: #070b14;
+  --bg-2: #10182b;
+  --surface: rgba(148, 197, 255, 0.08);
+  --surface-strong: rgba(10, 16, 30, 0.9);
+  --ink: #f1f5ff;
+  --ink-muted: #9eb3d6;
+  --accent-1: #ffb703;
+  --accent-2: #48cae4;
+  --accent-3: #ff6b6b;
+  --accent-4: #c77dff;
+  --stroke: rgba(148, 197, 255, 0.22);
+  --grain-opacity: 0.05;
+}
+
+/* Preset 4: Bio Atlas — clean botanical & anatomical science */
+[data-preset="bio-atlas"] {
+  --bg: #f1f7f4;
+  --bg-2: #dfeee6;
+  --surface: rgba(19, 54, 44, 0.07);
+  --surface-strong: rgba(241, 247, 244, 0.94);
+  --ink: #132a23;
+  --ink-muted: #46685d;
+  --accent-1: #1b998b;
+  --accent-2: #e76f51;
+  --accent-3: #2d6a4f;
+  --accent-4: #e9c46a;
+  --stroke: rgba(19, 42, 35, 0.16);
+  --grain-opacity: 0.045;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05060a;
+  font-family: var(--font-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vs-viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#vs-stage {
+  width: var(--stage-w);
+  height: var(--stage-h);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--bg-2) 0%, var(--bg) 78%);
+  transform-origin: center center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+body.vs-render-mode {
+  background: transparent;
+}
+
+body.vs-render-mode #vs-viewport {
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+body.vs-render-mode #vs-stage {
+  box-shadow: none;
+  transform: none !important;
+}
+
+/* World layers inside the stage */
+.vs-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vs-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 960px 540px;
+  will-change: transform;
+}
+
+/* Subtle tactile grain overlay */
+.vs-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 0);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+}
+
+/* Typography utilities for crisp 16:9 classroom readability */
+.vs-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.vs-subtitle {
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.vs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--stroke);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.vs-callout {
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: var(--surface-strong);
+  border: 1.5px solid var(--stroke);
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Optional burned-in caption bar (hidden unless ?captions=1 or preview toggle) */
+#vs-caption-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%);
+  max-width: 1420px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  background: rgba(8, 12, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8faff;
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  display: none;
+  z-index: 50;
+}
+
+#vs-caption-bar.visible {
+  display: block;
+}
+
+/* Optional safe-zone debug guides (?guides=1) */
+#vs-guides {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+  border: 2px dashed rgba(56, 228, 174, 0.55);
+  pointer-events: none;
+  display: none;
+  z-index: 60;
+}
+
+#vs-guides.visible {
+  display: block;
+}
+
+/* Interactive Browser Preview HUD (hidden in render mode) */
+#vs-hud {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(980px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(12, 16, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  color: #f4f7ff;
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+
+body.vs-render-mode #vs-hud {
+  display: none !important;
+}
+
+.vs-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vs-hud-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vs-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.vs-hud-btn.active {
+  background: #38e4ae;
+  color: #08131d;
+  border-color: #38e4ae;
+}
+
+#vs-hud-scrubber {
+  flex: 1;
+  accent-color: #4cc9f0;
+  cursor: pointer;
+}
+
+.vs-hud-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #b6c2e2;
+  white-space: nowrap;
+}

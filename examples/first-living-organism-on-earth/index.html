@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the First Living Organism Was Born on Earth — VideoSlater</title>
+  <link rel="stylesheet" href="./runtime/videoslater.css" />
+  <style>
+    .beat-panel {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .top-header {
+      position: absolute;
+      top: 68px;
+      left: 110px;
+      right: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .beat-num {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--accent-1);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .beat-heading {
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+    }
+    .bio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(27, 153, 139, 0.12);
+      border: 1.5px solid rgba(27, 153, 139, 0.42);
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #166b61;
+    }
+    .bio-card {
+      position: absolute;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(19, 42, 35, 0.14);
+      box-shadow: 0 14px 34px rgba(19, 42, 35, 0.10);
+      font-family: var(--font-body);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .bio-card span.sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+    .card-emerald { border-color: rgba(27, 153, 139, 0.65); }
+    .card-terra   { border-color: rgba(231, 111, 81, 0.65); }
+    .card-gold    { border-color: rgba(217, 155, 38, 0.7); }
+    .card-forest  { border-color: rgba(45, 106, 79, 0.65); }
+  </style>
+</head>
+<body>
+  <div id="vs-viewport">
+    <div id="vs-stage" data-preset="bio-atlas">
+      <div id="vs-camera" class="vs-camera">
+        <!-- Procedural Canvas2D Layer: Floating Bubbles, Early Earth, Lipid Vesicle, Hydrothermal Plumes, Cell Division -->
+        <canvas id="bg-canvas" class="vs-layer" width="1920" height="1080"></canvas>
+
+        <!-- Crisp Vector Diagram Layer -->
+        <svg id="scene-svg" class="vs-layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vent-rock" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a5249" />
+              <stop offset="100%" stop-color="#1b2e27" />
+            </linearGradient>
+            <linearGradient id="heat-glow" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#e76f51" stop-opacity="0.85" />
+              <stop offset="60%" stop-color="#e9c46a" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#1b998b" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- BEAT 3: Hydrothermal Vent & Molecular Assembly -->
+          <g id="svg-beat-3" opacity="0">
+            <!-- Ocean floor -->
+            <path d="M 80 860 Q 480 815 940 855 T 1840 845 L 1840 940 L 80 940 Z" fill="#213b32" opacity="0.16" />
+            <!-- Hydrothermal chimney -->
+            <path d="M 380 865 L 445 530 L 490 505 L 545 505 L 590 535 L 655 865 Z" fill="url(#vent-rock)" />
+            <ellipse cx="517" cy="512" rx="52" ry="16" fill="#e76f51" />
+            <!-- Thermal plume cone -->
+            <path d="M 465 510 Q 410 350 380 230 L 660 230 Q 625 350 568 510 Z" fill="url(#heat-glow)" />
+
+            <!-- Right-side Porous Rock Reaction Chamber -->
+            <rect x="1030" y="295" width="760" height="440" rx="34" fill="#ffffff" fill-opacity="0.72" stroke="#1b998b" stroke-width="3" stroke-dasharray="12 8" />
+            <text x="1410" y="348" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="700" fill="#166b61">MINERAL PORE REACTION CHAMBER</text>
+
+            <!-- Assembling Amino Acid Chain -->
+            <path id="b3-chain-1" d="M 1110 470 Q 1230 415 1350 470 T 1590 470 T 1710 455" fill="none" stroke="#e76f51" stroke-width="8" stroke-linecap="round" />
+            <!-- Assembling RNA Backbone -->
+            <path id="b3-chain-2" d="M 1110 615 Q 1240 555 1370 615 T 1630 615 T 1710 595" fill="none" stroke="#1b998b" stroke-width="8" stroke-linecap="round" />
+
+            <!-- Connecting arrow from vent to chamber -->
+            <path id="b3-arrow" d="M 650 430 Q 830 395 1015 445" fill="none" stroke="#e76f51" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" />
+          </g>
+
+          <!-- BEAT 4: RNA Self-Copying + Protocell Encapsulation -->
+          <g id="svg-beat-4" opacity="0">
+            <!-- Left Panel: RNA Template & Copy -->
+            <rect x="115" y="255" width="735" height="535" rx="32" fill="#ffffff" fill-opacity="0.78" stroke="rgba(19,42,35,0.14)" stroke-width="2" />
+            <text x="482" y="312" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="700" fill="#2d6a4f">RNA: CODE + CATALYST</text>
+
+            <!-- Original RNA Strand -->
+            <path id="b4-rna-orig" d="M 190 460 Q 285 385 380 460 T 570 460 T 765 460" fill="none" stroke="#1b998b" stroke-width="10" stroke-linecap="round" />
+            <!-- Complementary Copy Strand -->
+            <path id="b4-rna-copy" d="M 190 585 Q 285 510 380 585 T 570 585 T 765 585" fill="none" stroke="#e76f51" stroke-width="10" stroke-linecap="round" />
+
+            <!-- Base-pair rungs -->
+            <g id="b4-rungs" stroke="#e9c46a" stroke-width="6" stroke-linecap="round">
+              <line x1="240" y1="440" x2="240" y2="560" />
+              <line x1="315" y1="435" x2="315" y2="555" />
+              <line x1="395" y1="468" x2="395" y2="588" />
+              <line x1="475" y1="495" x2="475" y2="615" />
+              <line x1="555" y1="468" x2="555" y2="588" />
+              <line x1="635" y1="435" x2="635" y2="555" />
+              <line x1="715" y1="442" x2="715" y2="562" />
+            </g>
+
+            <!-- Bridge Arrow -->
+            <path id="b4-bridge" d="M 870 520 L 1030 520" fill="none" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round" />
+            <polygon id="b4-bridge-head" points="1038,520 1012,505 1012,535" fill="#2d6a4f" />
+
+            <!-- Right Panel: Encapsulated Protocell -->
+            <circle cx="1430" cy="525" r="245" fill="#1b998b" fill-opacity="0.10" stroke="#1b998b" stroke-width="16" stroke-dasharray="14 8" />
+            <circle cx="1430" cy="525" r="215" fill="#ffffff" fill-opacity="0.72" stroke="#2d6a4f" stroke-width="5" />
+            <!-- Coiled RNA inside protocell -->
+            <path id="b4-proto-rna" d="M 1295 520 Q 1350 420 1425 510 T 1560 495" fill="none" stroke="#e76f51" stroke-width="10" stroke-linecap="round" />
+            <path id="b4-proto-rna2" d="M 1315 580 Q 1390 645 1475 570 T 1565 595" fill="none" stroke="#1b998b" stroke-width="9" stroke-linecap="round" />
+          </g>
+
+          <!-- BEAT 5: Tree of Life from LUCA -->
+          <g id="svg-beat-5" opacity="0">
+            <!-- Tree Panel on Right -->
+            <rect x="980" y="220" width="830" height="585" rx="34" fill="#ffffff" fill-opacity="0.78" stroke="rgba(19,42,35,0.14)" stroke-width="2" />
+            <!-- Trunk from LUCA -->
+            <path id="b5-trunk" d="M 1395 725 L 1395 535" fill="none" stroke="#2d6a4f" stroke-width="12" stroke-linecap="round" />
+            <!-- 3 Main Domains -->
+            <path id="b5-branch-1" d="M 1395 540 Q 1270 465 1155 325" fill="none" stroke="#1b998b" stroke-width="9" stroke-linecap="round" />
+            <path id="b5-branch-2" d="M 1395 540 Q 1395 430 1395 315" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linecap="round" />
+            <path id="b5-branch-3" d="M 1395 540 Q 1525 465 1635 325" fill="none" stroke="#e76f51" stroke-width="9" stroke-linecap="round" />
+            <!-- Sub-twigs -->
+            <path id="b5-twig-1" d="M 1245 430 Q 1270 370 1295 335" fill="none" stroke="#1b998b" stroke-width="5" stroke-linecap="round" />
+            <path id="b5-twig-2" d="M 1545 430 Q 1520 370 1495 335" fill="none" stroke="#e76f51" stroke-width="5" stroke-linecap="round" />
+
+            <!-- LUCA Root Node -->
+            <circle cx="1395" cy="725" r="44" fill="#2d6a4f" stroke="#e9c46a" stroke-width="6" />
+            <text x="1395" y="733" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="800" fill="#ffffff">LUCA</text>
+
+            <!-- Domain Labels -->
+            <g id="b5-domains" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="800" text-anchor="middle">
+              <circle cx="1155" cy="315" r="14" fill="#1b998b" />
+              <text x="1155" y="282" fill="#166b61">Bacteria</text>
+              <circle cx="1395" cy="305" r="14" fill="#d99b26" />
+              <text x="1395" y="272" fill="#8f630e">Archaea</text>
+              <circle cx="1635" cy="315" r="14" fill="#e76f51" />
+              <text x="1635" y="282" fill="#b84a2f">Eukarya</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- HTML Typography & Callout Layer -->
+        <div id="ui-layer" class="vs-layer">
+          <!-- BEAT 1: Hook -->
+          <div id="panel-1" class="beat-panel">
+            <div style="position:absolute; top:86px; left:110px; right:110px; text-align:center;">
+              <span class="bio-badge" id="b1-badge">4.0 Billion Years Ago &nbsp;•&nbsp; Origin of Life</span>
+              <h1 class="vs-title" id="b1-title" style="font-size: 74px; margin-top: 22px;">
+                How the First Living Organism<br />Was Born on Earth
+              </h1>
+            </div>
+            <div id="b1-card-left" class="bio-card card-terra" style="left: 140px; bottom: 145px;">
+              Lifeless Ancient Ocean
+              <span class="sub">Water, volcanic rock &amp; raw chemistry</span>
+            </div>
+            <div id="b1-card-right" class="bio-card card-emerald" style="right: 140px; bottom: 145px;">
+              The First Living Cell
+              <span class="sub">How did non-living molecules cross the line?</span>
+            </div>
+          </div>
+
+          <!-- BEAT 2: Familiar Anchor -->
+          <div id="panel-2" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">01 / Familiar Analogy</div>
+                <div class="beat-heading">Self-Assembling Lipid Bubbles</div>
+              </div>
+              <span class="bio-badge" id="b2-state-badge">Drifting Lipids</span>
+            </div>
+            <div id="b2-card-1" class="bio-card card-emerald" style="left: 110px; bottom: 135px;">
+              Water-loving heads, oily tails
+              <span class="sub">Lipids naturally snap into hollow spheres</span>
+            </div>
+            <div id="b2-card-2" class="bio-card card-gold" style="right: 110px; bottom: 135px;">
+              Inside vs. Outside
+              <span class="sub">A membrane protects delicate chemistry</span>
+            </div>
+          </div>
+
+          <!-- BEAT 3: Hydrothermal Vents -->
+          <div id="panel-3" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">02 / Deep-Sea Chemistry</div>
+                <div class="beat-heading">Hydrothermal Vent Reactors</div>
+              </div>
+              <span class="bio-badge">Heat + Minerals</span>
+            </div>
+            <div id="b3-card-1" class="bio-card card-terra" style="left: 110px; bottom: 115px;">
+              Alkaline Hydrothermal Vent
+              <span class="sub">Steady energy &amp; carbon-rich fluid</span>
+            </div>
+            <div id="b3-card-2" class="bio-card card-terra" style="left: 1090px; top: 372px; padding: 10px 18px; font-size: 21px;">
+              Amino Acids
+            </div>
+            <div id="b3-card-3" class="bio-card card-emerald" style="left: 1090px; top: 518px; padding: 10px 18px; font-size: 21px;">
+              RNA Building Blocks
+            </div>
+          </div>
+
+          <!-- BEAT 4: The RNA Protocell -->
+          <div id="panel-4" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">03 / The Breakthrough</div>
+                <div class="beat-heading">When RNA Met the Membrane</div>
+              </div>
+              <span class="bio-badge">RNA World</span>
+            </div>
+            <div id="b4-card-rna" class="bio-card card-terra" style="left: 165px; top: 675px;">
+              Self-Copying RNA
+              <span class="sub">Stores code &amp; speeds up reactions</span>
+            </div>
+            <div id="b4-card-proto" class="bio-card card-emerald" style="left: 1215px; top: 805px;">
+              First Protocell
+              <span class="sub">Replicating RNA trapped in a lipid bubble</span>
+            </div>
+          </div>
+
+          <!-- BEAT 5: From Protocells to LUCA -->
+          <div id="panel-5" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">04 / Chemical Evolution</div>
+                <div class="beat-heading">From Protocells to LUCA</div>
+              </div>
+              <span class="bio-badge">3.8+ Billion Years Ago</span>
+            </div>
+            <div id="b5-card-div" class="bio-card card-emerald" style="left: 115px; bottom: 130px;">
+              Division &amp; Competition
+              <span class="sub">Faster, sturdier protocells outlast the rest</span>
+            </div>
+            <div id="b5-card-luca" class="bio-card card-forest" style="right: 115px; bottom: 115px;">
+              Last Universal Common Ancestor
+              <span class="sub">Metabolism + DNA + shared genetic code</span>
+            </div>
+          </div>
+
+          <!-- BEAT 6: Takeaway Slate -->
+          <div id="panel-6" class="beat-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 170px;">
+            <div id="b6-kicker" class="beat-num" style="margin-bottom: 20px;">Key Takeaway</div>
+            <h2 id="b6-line1" class="vs-title" style="font-size: 66px; color: var(--ink-muted);">
+              Life didn't appear in a lightning flash.
+            </h2>
+            <h2 id="b6-line2" class="vs-title" style="font-size: 76px; margin-top: 20px; color: var(--accent-1);">
+              It emerged step by step when<br />chemistry learned to copy itself.
+            </h2>
+            <div id="b6-footer" style="margin-top: 60px; display:flex; align-items:center; gap: 16px;">
+              <span class="bio-badge">VideoSlater</span>
+              <span style="font-family:var(--font-mono); font-size:20px; color:var(--ink-muted);">Open-Source 16:9 Science Explainers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-grain"></div>
+      <div id="vs-caption-bar"></div>
+      <div id="vs-guides"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Browser Preview HUD -->
+  <div id="vs-hud">
+    <div class="vs-hud-row">
+      <button id="vs-hud-play" class="vs-hud-btn">Play</button>
+      <input id="vs-hud-scrubber" type="range" min="0" max="60" step="0.033" value="0" />
+      <span id="vs-hud-time" class="vs-hud-meta">0.00s / 60.0s</span>
+    </div>
+    <div class="vs-hud-row" style="justify-content: space-between;">
+      <span id="vs-hud-beat" class="vs-hud-meta">Beat 1/6</span>
+      <div style="display:flex; gap:8px;">
+        <button id="vs-hud-captions" class="vs-hud-btn">Captions</button>
+        <button id="vs-hud-guides" class="vs-hud-btn">Safe Guides</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./runtime/videoslater.js"></script>
+  <script src="./timings.js"></script>
+  <script>
+    const timings = window.VS_TIMINGS;
+    const beats = timings.beats;
+    const byId = (id) => beats.find((b) => b.id === id);
+
+    const b1 = byId("hook");
+    const b2 = byId("anchor");
+    const b3 = byId("mechanism_1");
+    const b4 = byId("mechanism_2");
+    const b5 = byId("payoff");
+    const b6 = byId("outro");
+
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    const cameraEl = document.getElementById("vs-camera");
+
+    // Deterministic ambient micro-bubbles
+    const rng = VS.seededRandom(777);
+    const bubbles = Array.from({ length: 75 }, () => ({
+      x: rng() * 1920,
+      y: rng() * 1080,
+      r: 3 + rng() * 10,
+      vy: -8 - rng() * 16,
+      wobble: rng() * Math.PI * 2,
+      color: rng() > 0.65 ? "rgba(27,153,139,0.12)" : rng() > 0.35 ? "rgba(233,196,106,0.16)" : "rgba(45,106,79,0.09)",
+    }));
+
+    // Deterministic lipid start positions for Beat 2
+    const lipidRng = VS.seededRandom(314);
+    const lipidCount = 34;
+    const lipids = Array.from({ length: lipidCount }, (_, i) => {
+      const ang = (i / lipidCount) * Math.PI * 2;
+      return {
+        angle: ang,
+        startX: 280 + lipidRng() * 1360,
+        startY: 260 + lipidRng() * 560,
+        startRot: lipidRng() * Math.PI * 2,
+      };
+    });
+
+    // Deterministic hydrothermal vent bubbles for Beat 3
+    const ventRng = VS.seededRandom(999);
+    const ventMols = Array.from({ length: 42 }, () => ({
+      phase: ventRng(),
+      spread: (ventRng() - 0.5) * 190,
+      r: 5 + ventRng() * 9,
+      color: ventRng() > 0.6 ? "#e76f51" : ventRng() > 0.3 ? "#1b998b" : "#e9c46a",
+    }));
+
+    function drawAmbient(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      for (const b of bubbles) {
+        const y = ((b.y + b.vy * t) % 1120 + 1120) % 1120 - 20;
+        const x = b.x + Math.sin(t * 0.8 + b.wobble) * 14;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(x, y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Beat 1: Early Volcanic Earth + Primordial Ocean + Spark of Life
+    function drawBeat1(t, lt, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = 960, cy = 660, R = 175;
+
+      // Soft botanical halo
+      const halo = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 1.65);
+      halo.addColorStop(0, "rgba(27,153,139,0.22)");
+      halo.addColorStop(0.6, "rgba(231,111,81,0.12)");
+      halo.addColorStop(1, "rgba(27,153,139,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.65, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Earth ocean sphere
+      const ocean = ctx.createRadialGradient(cx - 50, cy - 55, 25, cx, cy, R);
+      ocean.addColorStop(0, "#2ec4b6");
+      ocean.addColorStop(0.65, "#1b7a70");
+      ocean.addColorStop(1, "#123f3a");
+      ctx.fillStyle = ocean;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Early volcanic continents (clipped to globe)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.clip();
+      const rot = t * 18;
+      ctx.fillStyle = "#c85a3e";
+      ctx.beginPath();
+      ctx.ellipse(cx - 65 + (rot % 260) - 90, cy - 35, 85, 42, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#e76f51";
+      ctx.beginPath();
+      ctx.ellipse(cx + 85 + (rot % 260) - 130, cy + 55, 70, 34, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Orbiting precursor molecules converging into glowing emerald cell pulse
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + t * 0.55;
+        const rad = R + 42 + 16 * Math.sin(t * 2 + i);
+        const mx = cx + Math.cos(a) * rad;
+        const my = cy + Math.sin(a) * rad * 0.65;
+        ctx.fillStyle = i % 3 === 0 ? "#e76f51" : i % 3 === 1 ? "#1b998b" : "#e9c46a";
+        ctx.beginPath();
+        ctx.arc(mx, my, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Beat 2: Self-Assembling Lipid Bilayer Vesicle
+    function drawBeat2(t, lt, dur, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = 960, cy = 545, R = 220;
+      const assembleP = VS.clamp(VS.spring(lt - dur * 0.24, { stiffness: 95, damping: 14 }), 0, 1.05);
+
+      // Soft interior vesicle glow once assembled
+      if (assembleP > 0.25) {
+        ctx.fillStyle = `rgba(27, 153, 139, ${(0.11 * VS.clamp(assembleP)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R - 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw outer + inner lipid leaflets
+      for (const lip of lipids) {
+        const a = lip.angle + t * 0.14;
+        const targetX = cx + Math.cos(a) * R;
+        const targetY = cy + Math.sin(a) * R;
+        const x = VS.lerp(lip.startX, targetX, assembleP);
+        const y = VS.lerp(lip.startY, targetY, assembleP);
+        const rot = VS.lerp(lip.startRot, a, assembleP);
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+
+        // Two oily hydrophobic tails pointing inward
+        ctx.strokeStyle = "#d99b26";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-6, -4); ctx.lineTo(-34, -6);
+        ctx.moveTo(-6, 4); ctx.lineTo(-34, 6);
+        ctx.stroke();
+
+        // Hydrophilic head (emerald)
+        ctx.fillStyle = "#1b998b";
+        ctx.beginPath();
+        ctx.arc(0, 0, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Inner leaflet partner fading in as bilayer forms
+        if (assembleP > 0.35) {
+          ctx.globalAlpha = alpha * VS.invLerp(0.35, 0.85, assembleP);
+          ctx.strokeStyle = "#d99b26";
+          ctx.beginPath();
+          ctx.moveTo(-68, -4); ctx.lineTo(-40, -6);
+          ctx.moveTo(-68, 4); ctx.lineTo(-40, 6);
+          ctx.stroke();
+          ctx.fillStyle = "#2d6a4f";
+          ctx.beginPath();
+          ctx.arc(-74, 0, 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Label inside hollow core
+      if (assembleP > 0.65) {
+        ctx.globalAlpha = alpha * VS.invLerp(0.65, 1.0, assembleP);
+        ctx.fillStyle = "#132a23";
+        ctx.font = "800 24px 'DejaVu Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PROTECTED", cx, cy - 6);
+        ctx.fillText("INTERIOR", cx, cy + 24);
+      }
+      ctx.restore();
+    }
+
+    // Beat 3: Rising hydrothermal molecules & mineral beads on chains
+    function drawBeat3(t, lt, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      for (const m of ventMols) {
+        const p = (m.phase + lt * 0.24) % 1;
+        const x = 517 + m.spread * p + Math.sin(t * 3 + m.phase * 12) * 14;
+        const y = VS.lerp(505, 220, p);
+        ctx.globalAlpha = alpha * Math.sin(p * Math.PI) * 0.85;
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.arc(x, y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Colorful monomer beads popping onto the right-side chains
+      ctx.globalAlpha = alpha;
+      const colors1 = ["#e76f51", "#f4a261", "#e9c46a", "#2a9d8f", "#e76f51", "#2d6a4f"];
+      const colors2 = ["#1b998b", "#e9c46a", "#e76f51", "#264653", "#1b998b", "#f4a261"];
+      for (let i = 0; i < 6; i++) {
+        const p = VS.stagger(lt - 1.2, i, 0.22, 0.5, VS.ease.outBack);
+        if (p <= 0) continue;
+        const x = 1150 + i * 106;
+        const y1 = 468 + Math.sin(i * 1.4) * 24;
+        const y2 = 612 + Math.cos(i * 1.3) * 24;
+        ctx.fillStyle = colors1[i];
+        ctx.beginPath();
+        ctx.arc(x, y1, 15 * p, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = colors2[i];
+        ctx.beginPath();
+        ctx.arc(x, y2, 15 * p, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Beat 5: Animated Protocell Binary Division on the left half
+    function drawBeat5(t, lt, dur, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = 520, cy = 515;
+      const splitP = VS.ease.inOutCubic(VS.invLerp(0.6, dur * 0.52, lt));
+      const sep = splitP * 145;
+
+      function drawCell(x, y, r, color) {
+        ctx.fillStyle = "rgba(27, 153, 139, 0.14)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner DNA/RNA squiggle
+        ctx.strokeStyle = "#e76f51";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.42, t * 0.8, t * 0.8 + Math.PI * 1.4);
+        ctx.stroke();
+      }
+
+      // Dividing daughter cells
+      drawCell(cx - sep, cy - sep * 0.18, VS.lerp(132, 108, splitP), "#1b998b");
+      drawCell(cx + sep, cy + sep * 0.18, VS.lerp(132, 108, splitP), "#2d6a4f");
+
+      // Third & fourth budding generation after split
+      const gen2 = VS.clamp(VS.spring(lt - dur * 0.55, { stiffness: 130, damping: 14 }));
+      if (gen2 > 0.05) {
+        drawCell(cx - 210, cy + 165, 68 * gen2, "#1b998b");
+        drawCell(cx + 215, cy - 160, 68 * gen2, "#d99b26");
+      }
+      ctx.restore();
+    }
+
+    // Beat 6: Minimalist pulsing protocell rings behind takeaway
+    function drawBeat6(t, lt, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.25;
+      const cx = 960, cy = 540;
+      for (let i = 0; i < 3; i++) {
+        const r = 210 + i * 90 + 12 * Math.sin(t * 1.8 + i);
+        ctx.strokeStyle = i === 0 ? "#1b998b" : i === 1 ? "#e9c46a" : "#2d6a4f";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    const panels = {
+      1: document.getElementById("panel-1"),
+      2: document.getElementById("panel-2"),
+      3: document.getElementById("panel-3"),
+      4: document.getElementById("panel-4"),
+      5: document.getElementById("panel-5"),
+      6: document.getElementById("panel-6"),
+    };
+    const svgBeat3 = document.getElementById("svg-beat-3");
+    const svgBeat4 = document.getElementById("svg-beat-4");
+    const svgBeat5 = document.getElementById("svg-beat-5");
+
+    VS.createTimeline({
+      duration: timings.duration,
+      fps: timings.fps || 30,
+      preset: "bio-atlas",
+      beats: timings.beats,
+      captions: timings.captions,
+      onRender({ t }) {
+        drawAmbient(t);
+
+        const camZoom = 1.0 + 0.012 * Math.sin(t * 0.35);
+        VS.camera(cameraEl, { x: 0, y: 0, zoom: camZoom });
+
+        const a1 = VS.sceneFade(t, 0, b1.end + 0.2, 0.3, 0.45);
+        const a2 = VS.sceneFade(t, b2.start - 0.15, b2.end + 0.2, 0.45, 0.45);
+        const a3 = VS.sceneFade(t, b3.start - 0.15, b3.end + 0.2, 0.45, 0.45);
+        const a4 = VS.sceneFade(t, b4.start - 0.15, b4.end + 0.2, 0.45, 0.45);
+        const a5 = VS.sceneFade(t, b5.start - 0.15, b5.end + 0.2, 0.45, 0.45);
+        const a6 = VS.sceneFade(t, b6.start - 0.15, timings.duration, 0.5, 0.0);
+
+        panels[1].style.opacity = String(a1);
+        panels[2].style.opacity = String(a2);
+        panels[3].style.opacity = String(a3);
+        panels[4].style.opacity = String(a4);
+        panels[5].style.opacity = String(a5);
+        panels[6].style.opacity = String(a6);
+        svgBeat3.setAttribute("opacity", a3.toFixed(3));
+        svgBeat4.setAttribute("opacity", a4.toFixed(3));
+        svgBeat5.setAttribute("opacity", a5.toFixed(3));
+
+        // BEAT 1
+        if (a1 > 0.01) {
+          const lt = Math.max(0, t - b1.start);
+          drawBeat1(t, lt, a1);
+          const s1 = VS.spring(lt, { stiffness: 160, damping: 16 });
+          const s2 = VS.spring(lt - 0.2, { stiffness: 145, damping: 16 });
+          const s3 = VS.spring(lt - 0.9, { stiffness: 150, damping: 16 });
+          const s4 = VS.spring(lt - 3.6, { stiffness: 150, damping: 16 });
+          VS.setTransform(document.getElementById("b1-badge"), { y: VS.lerp(22, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b1-title"), { y: VS.lerp(32, 0, s2), opacity: VS.clamp(s2) });
+          VS.setTransform(document.getElementById("b1-card-left"), { y: VS.lerp(28, 0, s3), opacity: VS.clamp(s3) });
+          VS.setTransform(document.getElementById("b1-card-right"), { y: VS.lerp(28, 0, s4), opacity: VS.clamp(s4) });
+        }
+
+        // BEAT 2
+        if (a2 > 0.01) {
+          const lt = Math.max(0, t - b2.start);
+          const dur = b2.end - b2.start;
+          drawBeat2(t, lt, dur, a2);
+          document.getElementById("b2-state-badge").textContent = lt < dur * 0.28 ? "Drifting Lipids" : "Lipid Vesicle";
+          const s1 = VS.spring(lt - 0.5, { stiffness: 150, damping: 16 });
+          const s2 = VS.spring(lt - dur * 0.45, { stiffness: 150, damping: 16 });
+          VS.setTransform(document.getElementById("b2-card-1"), { y: VS.lerp(28, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b2-card-2"), { y: VS.lerp(28, 0, s2), opacity: VS.clamp(s2) });
+        }
+
+        // BEAT 3
+        if (a3 > 0.01) {
+          const lt = Math.max(0, t - b3.start);
+          const dur = b3.end - b3.start;
+          drawBeat3(t, lt, a3);
+          VS.drawPath(document.getElementById("b3-arrow"), VS.invLerp(0.4, 1.8, lt));
+          VS.drawPath(document.getElementById("b3-chain-1"), VS.invLerp(1.0, dur * 0.55, lt));
+          VS.drawPath(document.getElementById("b3-chain-2"), VS.invLerp(1.8, dur * 0.72, lt));
+          const s1 = VS.spring(lt - 0.3, { stiffness: 150, damping: 16 });
+          const s2 = VS.spring(lt - 2.2, { stiffness: 150, damping: 16 });
+          const s3 = VS.spring(lt - 3.2, { stiffness: 150, damping: 16 });
+          VS.setTransform(document.getElementById("b3-card-1"), { y: VS.lerp(24, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b3-card-2"), { y: VS.lerp(20, 0, s2), opacity: VS.clamp(s2) });
+          VS.setTransform(document.getElementById("b3-card-3"), { y: VS.lerp(20, 0, s3), opacity: VS.clamp(s3) });
+        }
+
+        // BEAT 4
+        if (a4 > 0.01) {
+          const lt = Math.max(0, t - b4.start);
+          const dur = b4.end - b4.start;
+          VS.drawPath(document.getElementById("b4-rna-orig"), VS.invLerp(0.2, 1.8, lt));
+          VS.drawPath(document.getElementById("b4-rna-copy"), VS.invLerp(1.8, 3.6, lt));
+          document.getElementById("b4-rungs").setAttribute("opacity", VS.invLerp(2.2, 3.4, lt).toFixed(3));
+          const bridgeP = VS.invLerp(dur * 0.42, dur * 0.55, lt);
+          VS.drawPath(document.getElementById("b4-bridge"), bridgeP);
+          document.getElementById("b4-bridge-head").setAttribute("opacity", bridgeP > 0.85 ? "1" : "0");
+          VS.drawPath(document.getElementById("b4-proto-rna"), VS.invLerp(dur * 0.48, dur * 0.72, lt));
+          VS.drawPath(document.getElementById("b4-proto-rna2"), VS.invLerp(dur * 0.56, dur * 0.78, lt));
+
+          const s1 = VS.spring(lt - 0.5, { stiffness: 150, damping: 16 });
+          const s2 = VS.spring(lt - dur * 0.5, { stiffness: 150, damping: 16 });
+          VS.setTransform(document.getElementById("b4-card-rna"), { y: VS.lerp(24, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b4-card-proto"), { y: VS.lerp(24, 0, s2), opacity: VS.clamp(s2) });
+        }
+
+        // BEAT 5
+        if (a5 > 0.01) {
+          const lt = Math.max(0, t - b5.start);
+          const dur = b5.end - b5.start;
+          drawBeat5(t, lt, dur, a5);
+          VS.drawPath(document.getElementById("b5-trunk"), VS.invLerp(dur * 0.25, dur * 0.42, lt));
+          VS.drawPath(document.getElementById("b5-branch-1"), VS.invLerp(dur * 0.40, dur * 0.68, lt));
+          VS.drawPath(document.getElementById("b5-branch-2"), VS.invLerp(dur * 0.44, dur * 0.70, lt));
+          VS.drawPath(document.getElementById("b5-branch-3"), VS.invLerp(dur * 0.48, dur * 0.74, lt));
+          VS.drawPath(document.getElementById("b5-twig-1"), VS.invLerp(dur * 0.58, dur * 0.78, lt));
+          VS.drawPath(document.getElementById("b5-twig-2"), VS.invLerp(dur * 0.62, dur * 0.80, lt));
+          document.getElementById("b5-domains").setAttribute("opacity", VS.invLerp(dur * 0.65, dur * 0.82, lt).toFixed(3));
+
+          const s1 = VS.spring(lt - 0.4, { stiffness: 150, damping: 16 });
+          const s2 = VS.spring(lt - dur * 0.45, { stiffness: 150, damping: 16 });
+          VS.setTransform(document.getElementById("b5-card-div"), { y: VS.lerp(24, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b5-card-luca"), { y: VS.lerp(24, 0, s2), opacity: VS.clamp(s2) });
+        }
+
+        // BEAT 6
+        if (a6 > 0.01) {
+          const lt = Math.max(0, t - b6.start);
+          drawBeat6(t, lt, a6);
+          const s0 = VS.spring(lt, { stiffness: 150, damping: 16 });
+          const s1 = VS.spring(lt - 0.25, { stiffness: 145, damping: 16 });
+          const s2 = VS.spring(lt - 2.0, { stiffness: 150, damping: 15 });
+          const s3 = VS.spring(lt - 3.0, { stiffness: 140, damping: 18 });
+          VS.setTransform(document.getElementById("b6-kicker"), { y: VS.lerp(20, 0, s0), opacity: VS.clamp(s0) });
+          VS.setTransform(document.getElementById("b6-line1"), { y: VS.lerp(30, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b6-line2"), { y: VS.lerp(34, 0, s2), scale: VS.lerp(0.95, 1, s2), opacity: VS.clamp(s2) });
+          VS.setTransform(document.getElementById("b6-footer"), { y: VS.lerp(22, 0, s3), opacity: VS.clamp(s3) });
+        }
+      },
+    });
+  </script>
+</body>
+</html>

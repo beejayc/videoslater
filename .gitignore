@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.smoke-test/
+
+# Regenerable heavy audio/video build artifacts (keep featured demo.mp4 + QA contact sheets)
+**/*.wav
+examples/**/output.mp4

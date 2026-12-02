@@ -1,0 +1,71 @@
+1
+00:00:00,250 --> 00:00:03,519
+Light has zero mass. So how can a black hole bend a beam
+
+2
+00:00:03,519 --> 00:00:04,410
+of starlight?
+
+3
+00:00:04,960 --> 00:00:08,325
+Imagine rolling a marble in a straight line across a flat
+
+4
+00:00:08,325 --> 00:00:11,331
+sheet. Now drop a heavy bowling ball in the center.
+
+5
+00:00:11,331 --> 00:00:14,624
+The sheet curves, and the marble's path curves with it.
+
+6
+00:00:15,124 --> 00:00:18,061
+Einstein realized gravity works the same way in
+
+7
+00:00:18,061 --> 00:00:21,733
+three-dimensional space. Massive objects warp the fabric
+
+8
+00:00:21,733 --> 00:00:24,597
+of spacetime all around them, sculpting a deep
+
+9
+00:00:24,597 --> 00:00:25,919
+gravitational well.
+
+10
+00:00:26,419 --> 00:00:29,915
+Photons never feel a tug. They always travel as straight
+
+11
+00:00:29,915 --> 00:00:33,634
+as space allows, following curved paths called geodesics.
+
+12
+00:00:33,634 --> 00:00:37,130
+Skim too close to the event horizon, and light is trapped
+
+13
+00:00:37,130 --> 00:00:37,725
+forever.
+
+14
+00:00:38,275 --> 00:00:41,743
+Just outside, light bends around both sides of a black
+
+15
+00:00:41,743 --> 00:00:45,287
+hole like a cosmic magnifying glass, smearing distant
+
+16
+00:00:45,287 --> 00:00:48,601
+galaxies into glowing arcs called Einstein rings.
+
+17
+00:00:49,151 --> 00:00:50,899
+Black holes do not pull on light.
+
+18
+00:00:50,899 --> 00:00:52,841
+They bend the road light travels on.

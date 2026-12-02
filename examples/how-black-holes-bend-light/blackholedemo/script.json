@@ -1,0 +1,73 @@
+{
+  "title": "How Black Holes Bend Light",
+  "preset": "chalk-cosmos",
+  "level": "high-school",
+  "fps": 30,
+  "voice": "af_heart",
+  "rigor_notes": [
+    "Photons have zero rest mass; gravity does not tug on them via Newtonian mass attraction.",
+    "Only light crossing the event horizon is trapped; grazing light curves around the photon sphere to form gravitational lensing."
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "title": "The Paradox",
+      "narration": "Light has zero mass. So how can a black hole bend a beam of starlight?",
+      "pause_after": 0.55,
+      "sfx": [
+        { "type": "swell", "offset": 0.0, "gain": 0.9 },
+        { "type": "chime", "offset": 0.4, "gain": 0.6 }
+      ]
+    },
+    {
+      "id": "anchor",
+      "title": "Curved Surface Analogy",
+      "narration": "Imagine rolling a marble in a straight line across a flat sheet. Now drop a heavy bowling ball in the center. The sheet curves, and the marble's path curves with it.",
+      "pause_after": 0.5,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.8 },
+        { "type": "pop", "offset": 3.4, "gain": 0.9 }
+      ]
+    },
+    {
+      "id": "mechanism_1",
+      "title": "Spacetime Curvature",
+      "narration": "Einstein realized gravity works the same way in three-dimensional space. Massive objects warp the fabric of spacetime all around them, sculpting a deep gravitational well.",
+      "pause_after": 0.5,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.75 },
+        { "type": "swell", "offset": 2.8, "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "mechanism_2",
+      "title": "Geodesics & Event Horizon",
+      "narration": "Photons never feel a tug. They always travel as straight as space allows, following curved paths called geodesics. Skim too close to the event horizon, and light is trapped forever.",
+      "pause_after": 0.55,
+      "sfx": [
+        { "type": "spark", "offset": 0.2, "gain": 0.8 },
+        { "type": "tick", "offset": 4.2, "gain": 0.7 }
+      ]
+    },
+    {
+      "id": "payoff",
+      "title": "Gravitational Lensing",
+      "narration": "Just outside, light bends around both sides of a black hole like a cosmic magnifying glass, smearing distant galaxies into glowing arcs called Einstein rings.",
+      "pause_after": 0.55,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.8 },
+        { "type": "spark", "offset": 4.6, "gain": 0.9 }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Takeaway",
+      "narration": "Black holes do not pull on light. They bend the road light travels on.",
+      "pause_after": 1.1,
+      "sfx": [
+        { "type": "chime", "offset": 0.15, "gain": 0.9 },
+        { "type": "swell", "offset": 2.4, "gain": 0.6 }
+      ]
+    }
+  ]
+}

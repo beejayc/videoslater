@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Black Holes Bend Light — VideoSlater</title>
+  <link rel="stylesheet" href="./runtime/videoslater.css" />
+  <style>
+    .beat-panel {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .top-header {
+      position: absolute;
+      top: 72px;
+      left: 110px;
+      right: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .beat-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .beat-heading {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+    .pill-card {
+      position: absolute;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: rgba(10, 16, 32, 0.88);
+      border: 1.5px solid rgba(148, 197, 255, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      font-family: var(--font-body);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .pill-card span.sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .pill-amber { border-color: rgba(255, 183, 3, 0.65); }
+    .pill-cyan  { border-color: rgba(72, 202, 228, 0.65); }
+    .pill-coral { border-color: rgba(255, 107, 107, 0.7); }
+    .pill-violet { border-color: rgba(199, 125, 255, 0.65); }
+  </style>
+</head>
+<body>
+  <div id="vs-viewport">
+    <div id="vs-stage" data-preset="chalk-cosmos">
+      <div id="vs-camera" class="vs-camera">
+        <!-- Procedural Canvas2D Layer: Starfield, Warped Grids, Photon Trails, Einstein Ring -->
+        <canvas id="bg-canvas" class="vs-layer" width="1920" height="1080"></canvas>
+
+        <!-- Crisp Vector Diagram Layer -->
+        <svg id="scene-svg" class="vs-layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bh-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="35%" stop-color="#000000" stop-opacity="1" />
+              <stop offset="48%" stop-color="#ffb703" stop-opacity="0.95" />
+              <stop offset="65%" stop-color="#fb8500" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#48cae4" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="galaxy-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="30%" stop-color="#48cae4" stop-opacity="0.85" />
+              <stop offset="70%" stop-color="#c77dff" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#c77dff" stop-opacity="0" />
+            </radialGradient>
+            <filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Beat 4: Geodesics & Event Horizon Vector Paths -->
+          <g id="svg-beat-4" opacity="0">
+            <!-- Photon sphere dashed ring -->
+            <circle cx="1040" cy="570" r="195" fill="none" stroke="#ffb703" stroke-width="3" stroke-dasharray="12 10" opacity="0.75" />
+            <!-- Accretion glow + Event Horizon -->
+            <circle cx="1040" cy="570" r="240" fill="url(#bh-halo)" opacity="0.85" />
+            <circle cx="1040" cy="570" r="112" fill="#02040a" stroke="#ffb703" stroke-width="4" />
+
+            <!-- 5 Geodesic Photon Paths -->
+            <path id="geo-1" d="M 130 270 Q 820 270 1060 305 T 1810 415" fill="none" stroke="#48cae4" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+            <path id="geo-2" d="M 130 375 Q 760 375 1010 385 Q 1190 405 1350 565 T 1790 830" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" filter="url(#soft-glow)" />
+            <path id="geo-3" d="M 130 485 Q 700 485 920 445 Q 1170 400 1210 580 Q 1230 730 1020 755 Q 840 770 640 880" fill="none" stroke="#ff9f1c" stroke-width="4.5" stroke-linecap="round" opacity="0.92" />
+            <path id="geo-4" d="M 130 570 Q 650 570 860 560 Q 980 555 1020 570" fill="none" stroke="#ff6b6b" stroke-width="4.5" stroke-linecap="round" />
+            <path id="geo-5" d="M 130 665 Q 690 665 900 680 Q 1030 680 1040 590" fill="none" stroke="#ff6b6b" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Animated Photon Dots -->
+            <circle id="dot-1" r="9" fill="#90e0ef" filter="url(#soft-glow)" />
+            <circle id="dot-2" r="10" fill="#ffd166" filter="url(#soft-glow)" />
+            <circle id="dot-3" r="9" fill="#ffb703" filter="url(#soft-glow)" />
+            <circle id="dot-4" r="9" fill="#ff6b6b" filter="url(#soft-glow)" />
+            <circle id="dot-5" r="9" fill="#ff6b6b" filter="url(#soft-glow)" />
+
+            <!-- Leader lines -->
+            <path id="lead-eh" d="M 1040 682 L 1040 825 L 1160 825" fill="none" stroke="#ff6b6b" stroke-width="3" />
+            <path id="lead-ps" d="M 1185 435 L 1315 280 L 1410 280" fill="none" stroke="#ffb703" stroke-width="3" />
+          </g>
+
+          <!-- Beat 5: Gravitational Lensing Diagram -->
+          <g id="svg-beat-5" opacity="0">
+            <!-- Distant Galaxy on left -->
+            <ellipse cx="220" cy="575" rx="64" ry="26" transform="rotate(-24 220 575)" fill="url(#galaxy-glow)" />
+            <circle cx="220" cy="575" r="16" fill="#ffffff" />
+
+            <!-- Upper and Lower Lensed Light Rays -->
+            <path id="lens-top" d="M 235 568 Q 620 330 1070 575" fill="none" stroke="#48cae4" stroke-width="5" filter="url(#soft-glow)" />
+            <path id="lens-bot" d="M 235 582 Q 620 820 1070 575" fill="none" stroke="#48cae4" stroke-width="5" filter="url(#soft-glow)" />
+            <!-- Apparent straight dashed lines -->
+            <line id="lens-app-top" x1="1070" y1="575" x2="220" y2="330" stroke="#c77dff" stroke-width="2.5" stroke-dasharray="10 10" opacity="0.65" />
+            <line id="lens-app-bot" x1="1070" y1="575" x2="220" y2="820" stroke="#c77dff" stroke-width="2.5" stroke-dasharray="10 10" opacity="0.65" />
+
+            <!-- Center Black Hole Lens -->
+            <circle cx="635" cy="575" r="115" fill="url(#bh-halo)" />
+            <circle cx="635" cy="575" r="52" fill="#02040a" stroke="#ffb703" stroke-width="3.5" />
+
+            <!-- Earth Observer -->
+            <circle cx="1070" cy="575" r="34" fill="#1d4ed8" stroke="#90e0ef" stroke-width="3" />
+            <path d="M 1054 562 Q 1070 554 1084 568 Q 1076 588 1058 584 Z" fill="#38e4ae" opacity="0.85" />
+
+            <!-- Traveling Lensed Photons -->
+            <circle id="lens-dot-1" r="9" fill="#ffd166" filter="url(#soft-glow)" />
+            <circle id="lens-dot-2" r="9" fill="#ffd166" filter="url(#soft-glow)" />
+          </g>
+        </svg>
+
+        <!-- HTML Typography & Callout Layer -->
+        <div id="ui-layer" class="vs-layer">
+          <!-- BEAT 1: Hook -->
+          <div id="panel-1" class="beat-panel">
+            <div style="position:absolute; top:110px; left:110px; right:110px; text-align:center;">
+              <span class="vs-badge" id="b1-badge">m = 0 &nbsp;•&nbsp; The Photon Paradox</span>
+              <h1 class="vs-title" id="b1-title" style="font-size: 94px; margin-top: 26px;">How Black Holes Bend Light</h1>
+            </div>
+            <div id="b1-pill-left" class="pill-card pill-cyan" style="left: 160px; bottom: 165px;">
+              Photon Mass = 0
+              <span class="sub">No mass for gravity to tug</span>
+            </div>
+            <div id="b1-pill-right" class="pill-card pill-amber" style="right: 160px; bottom: 165px;">
+              Yet Starlight Curves
+              <span class="sub">Why does the beam bend?</span>
+            </div>
+          </div>
+
+          <!-- BEAT 2: Familiar Anchor -->
+          <div id="panel-2" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">01 / Familiar Analogy</div>
+                <div class="beat-heading">Curved Surface, Curved Path</div>
+              </div>
+              <span class="vs-badge" id="b2-state-badge">Flat Sheet</span>
+            </div>
+            <div id="b2-pill-1" class="pill-card pill-cyan" style="left: 110px; bottom: 135px;">
+              Marble rolls straight
+              <span class="sub">No side-force pushes it</span>
+            </div>
+            <div id="b2-pill-2" class="pill-card pill-amber" style="right: 110px; bottom: 135px;">
+              Heavy mass bends the sheet
+              <span class="sub">The surface guides the marble</span>
+            </div>
+          </div>
+
+          <!-- BEAT 3: Spacetime Curvature -->
+          <div id="panel-3" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">02 / General Relativity</div>
+                <div class="beat-heading">3D Spacetime Curvature</div>
+              </div>
+              <span class="vs-badge">Not Just a 2D Sheet</span>
+            </div>
+            <div id="b3-pill-1" class="pill-card pill-violet" style="left: 110px; bottom: 140px;">
+              Space warps in ALL 3 dimensions
+              <span class="sub">Inward toward the mass from every direction</span>
+            </div>
+            <div id="b3-pill-2" class="pill-card pill-amber" style="right: 110px; bottom: 140px;">
+              Deep Gravitational Well
+              <span class="sub">Greater mass = steeper geometry</span>
+            </div>
+          </div>
+
+          <!-- BEAT 4: Geodesics & Event Horizon -->
+          <div id="panel-4" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">03 / The Mechanism</div>
+                <div class="beat-heading">Straight Paths in Curved Space</div>
+              </div>
+              <span class="vs-badge">Geodesics</span>
+            </div>
+            <div id="b4-pill-geo" class="pill-card pill-cyan" style="left: 115px; top: 300px;">
+              Geodesic Beam
+              <span class="sub">Straightest path in curved spacetime</span>
+            </div>
+            <div id="b4-pill-ps" class="pill-card pill-amber" style="left: 1415px; top: 235px;">
+              Photon Sphere
+              <span class="sub">Grazing light whips around</span>
+            </div>
+            <div id="b4-pill-eh" class="pill-card pill-coral" style="left: 1165px; top: 780px;">
+              Event Horizon
+              <span class="sub">Light crossing in is trapped forever</span>
+            </div>
+          </div>
+
+          <!-- BEAT 5: Gravitational Lensing -->
+          <div id="panel-5" class="beat-panel">
+            <div class="top-header">
+              <div>
+                <div class="beat-num">04 / Cosmic Payoff</div>
+                <div class="beat-heading">Gravitational Lensing</div>
+              </div>
+              <span class="vs-badge">Cosmic Magnifying Glass</span>
+            </div>
+            <div id="b5-lbl-gal" class="pill-card pill-violet" style="left: 105px; top: 740px; font-size:23px; padding:12px 20px;">
+              Distant Galaxy
+            </div>
+            <div id="b5-lbl-bh" class="pill-card pill-amber" style="left: 525px; top: 740px; font-size:23px; padding:12px 20px;">
+              Black Hole Lens
+            </div>
+            <div id="b5-lbl-earth" class="pill-card pill-cyan" style="left: 990px; top: 740px; font-size:23px; padding:12px 20px;">
+              Earth
+            </div>
+            <div id="b5-ring-card" class="pill-card pill-cyan" style="right: 115px; bottom: 130px; text-align:center;">
+              Telescope View: Einstein Ring
+              <span class="sub">Galaxy smeared into a glowing halo</span>
+            </div>
+          </div>
+
+          <!-- BEAT 6: Takeaway Slate -->
+          <div id="panel-6" class="beat-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 180px;">
+            <div id="b6-kicker" class="beat-num" style="margin-bottom: 22px;">Key Takeaway</div>
+            <h2 id="b6-line1" class="vs-title" style="font-size: 74px; color: var(--ink-muted);">
+              Black holes don't pull on light.
+            </h2>
+            <h2 id="b6-line2" class="vs-title" style="font-size: 82px; margin-top: 20px; color: var(--accent-1);">
+              They bend the road<br />light travels on.
+            </h2>
+            <div id="b6-footer" style="margin-top: 64px; display:flex; align-items:center; gap: 16px;">
+              <span class="vs-badge">VideoSlater</span>
+              <span style="font-family:var(--font-mono); font-size:20px; color:var(--ink-muted);">Open-Source 16:9 Science Explainers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-grain"></div>
+      <div id="vs-caption-bar"></div>
+      <div id="vs-guides"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Browser Preview HUD -->
+  <div id="vs-hud">
+    <div class="vs-hud-row">
+      <button id="vs-hud-play" class="vs-hud-btn">Play</button>
+      <input id="vs-hud-scrubber" type="range" min="0" max="60" step="0.033" value="0" />
+      <span id="vs-hud-time" class="vs-hud-meta">0.00s / 60.0s</span>
+    </div>
+    <div class="vs-hud-row" style="justify-content: space-between;">
+      <span id="vs-hud-beat" class="vs-hud-meta">Beat 1/6</span>
+      <div style="display:flex; gap:8px;">
+        <button id="vs-hud-captions" class="vs-hud-btn">Captions</button>
+        <button id="vs-hud-guides" class="vs-hud-btn">Safe Guides</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./runtime/videoslater.js"></script>
+  <script src="./timings.js"></script>
+  <script>
+    const timings = window.VS_TIMINGS;
+    const beats = timings.beats;
+    const byId = (id) => beats.find((b) => b.id === id);
+
+    const b1 = byId("hook");
+    const b2 = byId("anchor");
+    const b3 = byId("mechanism_1");
+    const b4 = byId("mechanism_2");
+    const b5 = byId("payoff");
+    const b6 = byId("outro");
+
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    const cameraEl = document.getElementById("vs-camera");
+
+    // Deterministic starfield
+    const rng = VS.seededRandom(2026);
+    const stars = Array.from({ length: 170 }, () => ({
+      x: rng() * 1920,
+      y: rng() * 1080,
+      r: 0.9 + rng() * 2.3,
+      vx: -6 - rng() * 10,
+      phase: rng() * Math.PI * 2,
+      hue: rng() > 0.78 ? "#ffd166" : rng() > 0.55 ? "#90e0ef" : "#e2ecff",
+    }));
+
+    function drawStarfield(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      for (const s of stars) {
+        const x = ((s.x + s.vx * t) % 1920 + 1920) % 1920;
+        const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.1 + s.phase));
+        ctx.globalAlpha = tw * 0.72;
+        ctx.fillStyle = s.hue;
+        ctx.beginPath();
+        ctx.arc(x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Beat 1 Canvas: Luminous black hole silhouette + bending starlight beam
+    function drawBeat1Canvas(t, localT, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = 960, cy = 625;
+      const pulse = 1 + 0.03 * Math.sin(t * 3.5);
+
+      // Halo glow
+      const grad = ctx.createRadialGradient(cx, cy, 78, cx, cy, 240 * pulse);
+      grad.addColorStop(0, "rgba(0,0,0,1)");
+      grad.addColorStop(0.36, "rgba(255,183,3,0.92)");
+      grad.addColorStop(0.62, "rgba(251,133,0,0.32)");
+      grad.addColorStop(1, "rgba(72,202,228,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 240 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bent golden beam from left to right
+      const beamP = VS.ease.outCubic(VS.invLerp(0.15, 2.2, localT));
+      const steps = 90;
+      const maxI = Math.floor(steps * beamP);
+      if (maxI > 1) {
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 6;
+        ctx.shadowColor = "#ffb703";
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        for (let i = 0; i <= maxI; i++) {
+          const u = i / steps;
+          const x = VS.lerp(140, 1780, u);
+          const distFromCenter = (x - cx) / 260;
+          const bend = 135 * Math.exp(-distFromCenter * distFromCenter * 1.15);
+          const y = 470 - bend * 0.45 + (x > cx ? (x - cx) * 0.16 : 0);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Bright photon head
+        const uHead = maxI / steps;
+        const hx = VS.lerp(140, 1780, uHead);
+        const dc = (hx - cx) / 260;
+        const hb = 135 * Math.exp(-dc * dc * 1.15);
+        const hy = 470 - hb * 0.45 + (hx > cx ? (hx - cx) * 0.16 : 0);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(hx, hy, 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Event horizon core
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#02040a";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Beat 2 Canvas: Flat Sheet -> Bowling Ball Drop -> Curved Marble Path
+    function drawBeat2Canvas(t, localT, dur, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      const dropT = localT - dur * 0.34;
+      const dip = dropT > 0 ? VS.clamp(VS.spring(dropT, { stiffness: 110, damping: 12 }), 0, 1.15) : 0;
+      const cx = 960, cy = 585;
+
+      function project(gx, gy) {
+        // gx, gy in [-1, 1]
+        const px = cx + gx * 640 * (1 - gy * 0.14);
+        const r = Math.hypot(gx, gy * 1.15);
+        const well = dip * 185 * Math.exp(-r * r * 5.2);
+        const py = cy + gy * 210 + well;
+        return { x: px, y: py };
+      }
+
+      // Grid lines
+      ctx.lineWidth = 2;
+      const lines = 16;
+      for (let i = -lines / 2; i <= lines / 2; i++) {
+        const u = i / (lines / 2);
+        ctx.strokeStyle = i === 0 ? "rgba(72, 202, 228, 0.5)" : "rgba(148, 197, 255, 0.24)";
+        ctx.beginPath();
+        for (let s = 0; s <= 40; s++) {
+          const v = -1 + (s / 40) * 2;
+          const p = project(u, v);
+          if (s === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let s = 0; s <= 40; s++) {
+          const v = -1 + (s / 40) * 2;
+          const p = project(v, u);
+          if (s === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      // Heavy bowling ball dropping into the center
+      if (dropT > -0.3) {
+        const ballYOffset = dropT < 0 ? VS.lerp(-280, -240, (dropT + 0.3) / 0.3) : VS.lerp(-240, 95, VS.clamp(dip, 0, 1.12));
+        const ballAlpha = VS.invLerp(-0.3, 0.0, dropT);
+        ctx.save();
+        ctx.globalAlpha = alpha * ballAlpha;
+        const bx = cx, by = cy + ballYOffset;
+        const bg = ctx.createRadialGradient(bx - 24, by - 26, 8, bx, by, 76);
+        bg.addColorStop(0, "#ffd166");
+        bg.addColorStop(0.45, "#f77f00");
+        bg.addColorStop(1, "#5f0f40");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(bx, by, 74, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Rolling marble: Phase A straight across flat sheet, Phase B curved around well
+      const phaseA = VS.invLerp(0.3, dur * 0.32, localT);
+      const phaseB = VS.invLerp(dur * 0.48, dur * 0.94, localT);
+
+      // Draw curved trail in Phase B or straight trail in Phase A
+      if (phaseB > 0) {
+        ctx.strokeStyle = "#48cae4";
+        ctx.lineWidth = 5;
+        ctx.shadowColor = "#48cae4";
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        const steps = 60;
+        const maxS = Math.floor(steps * phaseB);
+        for (let i = 0; i <= maxS; i++) {
+          const u = i / steps;
+          const gx = VS.lerp(-0.92, 0.92, u);
+          const gy = -0.46 + 0.42 * Math.exp(-gx * gx * 2.8) + (gx > 0 ? gx * 0.32 : 0);
+          const pt = project(gx, gy);
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+        const gx = VS.lerp(-0.92, 0.92, phaseB);
+        const gy = -0.46 + 0.42 * Math.exp(-gx * gx * 2.8) + (gx > 0 ? gx * 0.32 : 0);
+        const m = project(gx, gy);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 13, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (phaseA > 0) {
+        ctx.strokeStyle = "rgba(72, 202, 228, 0.75)";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        const p0 = project(-0.92, -0.46);
+        const p1 = project(VS.lerp(-0.92, 0.92, phaseA), -0.46);
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#90e0ef";
+        ctx.beginPath();
+        ctx.arc(p1.x, p1.y, 13, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Beat 3 Canvas: 3D Spherical Spacetime Warp (all directions inward)
+    function drawBeat3Canvas(t, localT, dur, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const cx = 960, cy = 570;
+      const warpP = VS.ease.inOutCubic(VS.invLerp(0.3, dur * 0.62, localT));
+      const strength = warpP * 11500;
+
+      function warp3D(x, y) {
+        const dx = x - cx;
+        const dy = y - cy;
+        const d = Math.hypot(dx, dy);
+        if (d < 92) return { x: cx + (dx / Math.max(1, d)) * 92, y: cy + (dy / Math.max(1, d)) * 92 };
+        const pull = Math.min(d - 92, strength / (d + 85));
+        return { x: x - (dx / d) * pull, y: y - (dy / d) * pull };
+      }
+
+      // 3D-like warped coordinate lattice
+      const spacing = 72;
+      ctx.lineWidth = 1.8;
+      for (let x = 200; x <= 1720; x += spacing) {
+        ctx.strokeStyle = "rgba(72, 202, 228, 0.25)";
+        ctx.beginPath();
+        for (let y = 210; y <= 930; y += 20) {
+          const p = warp3D(x, y);
+          if (y === 210) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+      for (let y = 210; y <= 930; y += spacing) {
+        ctx.strokeStyle = "rgba(199, 125, 255, 0.25)";
+        ctx.beginPath();
+        for (let x = 200; x <= 1720; x += 20) {
+          const p = warp3D(x, y);
+          if (x === 200) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      // Pulsing inward radial gravity rings
+      for (let k = 0; k < 5; k++) {
+        const phase = ((t * 0.45 + k / 5) % 1);
+        const r = VS.lerp(420, 95, phase);
+        ctx.strokeStyle = `rgba(255, 183, 3, ${((1 - phase) * 0.55 * warpP).toFixed(3)})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Massive object + glowing corona
+      const grad = ctx.createRadialGradient(cx, cy, 70, cx, cy, 210);
+      grad.addColorStop(0, "#02040a");
+      grad.addColorStop(0.45, "rgba(255,183,3,0.95)");
+      grad.addColorStop(0.75, "rgba(199,125,255,0.32)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 210, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#02040a";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Beat 5 Canvas: Right-side Telescope Portal with glowing Einstein Ring
+    function drawBeat5Canvas(t, localT, dur, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const rx = 1525, ry = 550;
+      const ringP = VS.ease.outCubic(VS.invLerp(dur * 0.35, dur * 0.8, localT));
+
+      // Circular Telescope Viewport
+      ctx.fillStyle = "#050914";
+      ctx.strokeStyle = "rgba(148, 197, 255, 0.35)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(rx, ry, 215, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle crosshair ticks
+      ctx.strokeStyle = "rgba(148, 197, 255, 0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(rx - 205, ry); ctx.lineTo(rx + 205, ry);
+      ctx.moveTo(rx, ry - 205); ctx.lineTo(rx, ry + 205);
+      ctx.stroke();
+
+      // Glowing Einstein Ring arcs blooming around the dark center
+      const arcSpan = Math.PI * 2 * ringP;
+      ctx.save();
+      ctx.strokeStyle = "#48cae4";
+      ctx.lineWidth = 14;
+      ctx.shadowColor = "#48cae4";
+      ctx.shadowBlur = 28;
+      ctx.beginPath();
+      ctx.arc(rx, ry, 118, -Math.PI / 2 + t * 0.25, -Math.PI / 2 + t * 0.25 + arcSpan);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 5;
+      ctx.shadowColor = "#ffb703";
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(rx, ry, 118, Math.PI / 2 + t * 0.25, Math.PI / 2 + t * 0.25 + arcSpan * 0.92);
+      ctx.stroke();
+      ctx.restore();
+
+      // Central lensing black hole dot
+      ctx.fillStyle = "#02040a";
+      ctx.strokeStyle = "rgba(255, 183, 3, 0.7)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(rx, ry, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Beat 6 Canvas: Minimalist iconic cosmic arc behind takeaway
+    function drawBeat6Canvas(t, localT, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.42;
+      const cx = 960, cy = 540;
+      const grad = ctx.createRadialGradient(cx, cy, 120, cx, cy, 480);
+      grad.addColorStop(0, "rgba(0,0,0,0.9)");
+      grad.addColorStop(0.45, "rgba(255,183,3,0.45)");
+      grad.addColorStop(0.75, "rgba(72,202,228,0.18)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 480, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 260, -0.8 + localT * 0.15, 2.3 + localT * 0.15);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function placeOnPath(pathId, dotId, progress) {
+      const p = document.getElementById(pathId);
+      const d = document.getElementById(dotId);
+      if (!p || !d) return;
+      const len = p.getTotalLength();
+      const pt = p.getPointAtLength(VS.clamp(progress) * len);
+      d.setAttribute("cx", pt.x.toFixed(1));
+      d.setAttribute("cy", pt.y.toFixed(1));
+    }
+
+    const panels = {
+      1: document.getElementById("panel-1"),
+      2: document.getElementById("panel-2"),
+      3: document.getElementById("panel-3"),
+      4: document.getElementById("panel-4"),
+      5: document.getElementById("panel-5"),
+      6: document.getElementById("panel-6"),
+    };
+    const svgBeat4 = document.getElementById("svg-beat-4");
+    const svgBeat5 = document.getElementById("svg-beat-5");
+
+    VS.createTimeline({
+      duration: timings.duration,
+      fps: timings.fps || 30,
+      preset: "chalk-cosmos",
+      beats: timings.beats,
+      captions: timings.captions,
+      onRender({ t }) {
+        drawStarfield(t);
+
+        // Subtle continuous camera breathing
+        const camZoom = 1.0 + 0.014 * Math.sin(t * 0.35);
+        VS.camera(cameraEl, { x: 0, y: 0, zoom: camZoom });
+
+        // Beat alphas (smooth 0.45s crossfades)
+        const a1 = VS.sceneFade(t, 0, b1.end + 0.2, 0.3, 0.45);
+        const a2 = VS.sceneFade(t, b2.start - 0.15, b2.end + 0.2, 0.45, 0.45);
+        const a3 = VS.sceneFade(t, b3.start - 0.15, b3.end + 0.2, 0.45, 0.45);
+        const a4 = VS.sceneFade(t, b4.start - 0.15, b4.end + 0.2, 0.45, 0.45);
+        const a5 = VS.sceneFade(t, b5.start - 0.15, b5.end + 0.2, 0.45, 0.45);
+        const a6 = VS.sceneFade(t, b6.start - 0.15, timings.duration, 0.5, 0.0);
+
+        panels[1].style.opacity = String(a1);
+        panels[2].style.opacity = String(a2);
+        panels[3].style.opacity = String(a3);
+        panels[4].style.opacity = String(a4);
+        panels[5].style.opacity = String(a5);
+        panels[6].style.opacity = String(a6);
+        svgBeat4.setAttribute("opacity", a4.toFixed(3));
+        svgBeat5.setAttribute("opacity", a5.toFixed(3));
+
+        // BEAT 1
+        if (a1 > 0.01) {
+          const lt = Math.max(0, t - b1.start);
+          drawBeat1Canvas(t, lt, a1);
+          const s1 = VS.spring(lt, { stiffness: 170, damping: 16 });
+          const s2 = VS.spring(lt - 0.2, { stiffness: 150, damping: 16 });
+          const s3 = VS.spring(lt - 0.7, { stiffness: 160, damping: 16 });
+          const s4 = VS.spring(lt - 1.5, { stiffness: 160, damping: 16 });
+          VS.setTransform(document.getElementById("b1-badge"), { y: VS.lerp(24, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b1-title"), { y: VS.lerp(36, 0, s2), opacity: VS.clamp(s2) });
+          VS.setTransform(document.getElementById("b1-pill-left"), { y: VS.lerp(32, 0, s3), opacity: VS.clamp(s3) });
+          VS.setTransform(document.getElementById("b1-pill-right"), { y: VS.lerp(32, 0, s4), opacity: VS.clamp(s4) });
+        }
+
+        // BEAT 2
+        if (a2 > 0.01) {
+          const lt = Math.max(0, t - b2.start);
+          const dur = b2.end - b2.start;
+          drawBeat2Canvas(t, lt, dur, a2);
+          const badge = document.getElementById("b2-state-badge");
+          badge.textContent = lt < dur * 0.34 ? "Flat Sheet" : "Curved Sheet";
+          const s1 = VS.spring(lt - 0.4, { stiffness: 160, damping: 16 });
+          const s2 = VS.spring(lt - dur * 0.36, { stiffness: 160, damping: 16 });
+          VS.setTransform(document.getElementById("b2-pill-1"), { y: VS.lerp(28, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b2-pill-2"), { y: VS.lerp(28, 0, s2), opacity: VS.clamp(s2) });
+        }
+
+        // BEAT 3
+        if (a3 > 0.01) {
+          const lt = Math.max(0, t - b3.start);
+          const dur = b3.end - b3.start;
+          drawBeat3Canvas(t, lt, dur, a3);
+          const s1 = VS.spring(lt - 0.5, { stiffness: 150, damping: 16 });
+          const s2 = VS.spring(lt - dur * 0.42, { stiffness: 150, damping: 16 });
+          VS.setTransform(document.getElementById("b3-pill-1"), { y: VS.lerp(28, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b3-pill-2"), { y: VS.lerp(28, 0, s2), opacity: VS.clamp(s2) });
+        }
+
+        // BEAT 4
+        if (a4 > 0.01) {
+          const lt = Math.max(0, t - b4.start);
+          const dur = b4.end - b4.start;
+          const drawP = VS.ease.outCubic(VS.invLerp(0.15, 2.5, lt));
+          for (let i = 1; i <= 5; i++) {
+            VS.drawPath(document.getElementById(`geo-${i}`), drawP);
+            const cycle = ((lt * 0.42 + i * 0.17) % 1);
+            placeOnPath(`geo-${i}`, `dot-${i}`, cycle);
+          }
+          VS.drawPath(document.getElementById("lead-ps"), VS.invLerp(dur * 0.3, dur * 0.46, lt));
+          VS.drawPath(document.getElementById("lead-eh"), VS.invLerp(dur * 0.52, dur * 0.68, lt));
+
+          const sg = VS.spring(lt - 0.35, { stiffness: 160, damping: 16 });
+          const sp = VS.spring(lt - dur * 0.32, { stiffness: 160, damping: 16 });
+          const se = VS.spring(lt - dur * 0.55, { stiffness: 160, damping: 16 });
+          VS.setTransform(document.getElementById("b4-pill-geo"), { y: VS.lerp(24, 0, sg), opacity: VS.clamp(sg) });
+          VS.setTransform(document.getElementById("b4-pill-ps"), { x: VS.lerp(24, 0, sp), opacity: VS.clamp(sp) });
+          VS.setTransform(document.getElementById("b4-pill-eh"), { x: VS.lerp(24, 0, se), opacity: VS.clamp(se) });
+        }
+
+        // BEAT 5
+        if (a5 > 0.01) {
+          const lt = Math.max(0, t - b5.start);
+          const dur = b5.end - b5.start;
+          drawBeat5Canvas(t, lt, dur, a5);
+          const rayP = VS.ease.outCubic(VS.invLerp(0.2, 2.2, lt));
+          VS.drawPath(document.getElementById("lens-top"), rayP);
+          VS.drawPath(document.getElementById("lens-bot"), rayP);
+          const cycle = (lt * 0.48) % 1;
+          placeOnPath("lens-top", "lens-dot-1", cycle);
+          placeOnPath("lens-bot", "lens-dot-2", (cycle + 0.25) % 1);
+
+          const s1 = VS.spring(lt - 0.2, { stiffness: 160, damping: 16 });
+          const s2 = VS.spring(lt - 0.45, { stiffness: 160, damping: 16 });
+          const s3 = VS.spring(lt - 0.7, { stiffness: 160, damping: 16 });
+          const s4 = VS.spring(lt - dur * 0.38, { stiffness: 150, damping: 15 });
+          VS.setTransform(document.getElementById("b5-lbl-gal"), { y: VS.lerp(22, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b5-lbl-bh"), { y: VS.lerp(22, 0, s2), opacity: VS.clamp(s2) });
+          VS.setTransform(document.getElementById("b5-lbl-earth"), { y: VS.lerp(22, 0, s3), opacity: VS.clamp(s3) });
+          VS.setTransform(document.getElementById("b5-ring-card"), { y: VS.lerp(28, 0, s4), opacity: VS.clamp(s4) });
+        }
+
+        // BEAT 6
+        if (a6 > 0.01) {
+          const lt = Math.max(0, t - b6.start);
+          drawBeat6Canvas(t, lt, a6);
+          const s0 = VS.spring(lt, { stiffness: 150, damping: 16 });
+          const s1 = VS.spring(lt - 0.25, { stiffness: 145, damping: 16 });
+          const s2 = VS.spring(lt - 1.55, { stiffness: 155, damping: 15 });
+          const s3 = VS.spring(lt - 2.3, { stiffness: 140, damping: 18 });
+          VS.setTransform(document.getElementById("b6-kicker"), { y: VS.lerp(20, 0, s0), opacity: VS.clamp(s0) });
+          VS.setTransform(document.getElementById("b6-line1"), { y: VS.lerp(32, 0, s1), opacity: VS.clamp(s1) });
+          VS.setTransform(document.getElementById("b6-line2"), { y: VS.lerp(36, 0, s2), scale: VS.lerp(0.95, 1, s2), opacity: VS.clamp(s2) });
+          VS.setTransform(document.getElementById("b6-footer"), { y: VS.lerp(24, 0, s3), opacity: VS.clamp(s3) });
+        }
+      },
+    });
+  </script>
+</body>
+</html>

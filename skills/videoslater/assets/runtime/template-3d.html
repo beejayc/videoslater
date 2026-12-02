@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} — VideoSlater 3D Studio</title>
+  <link rel="stylesheet" href="./runtime/videoslater.css" />
+  <style>
+    #gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    .studio-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(3, 6, 18, 0.62) 100%);
+    }
+    .hud-header {
+      position: absolute;
+      top: 64px;
+      left: 100px;
+      right: 100px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .hud-kicker {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4cc9f0;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+    .hud-title {
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 800;
+      color: #f8faff;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-top: 8px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
+    }
+    .hud-badge {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(10, 18, 44, 0.72);
+      border: 1.5px solid rgba(76, 201, 240, 0.5);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffd166;
+      white-space: nowrap;
+    }
+    #hud-pills {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .studio-pill {
+      position: absolute;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: rgba(8, 14, 34, 0.80);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      color: #f8faff;
+      font-family: var(--font-body);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .studio-pill .sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: #b8c5e6;
+      margin-top: 4px;
+    }
+    .studio-pill.cyan   { border-color: rgba(76, 201, 240, 0.7); }
+    .studio-pill.amber  { border-color: rgba(255, 209, 102, 0.75); }
+    .studio-pill.coral  { border-color: rgba(255, 93, 143, 0.75); }
+    .studio-pill.mint   { border-color: rgba(56, 228, 174, 0.75); }
+
+    #center-slate {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 180px;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(4, 8, 24, 0.78) 0%, rgba(4, 8, 24, 0.42) 42%, transparent 72%);
+    }
+    #center-slate h1 {
+      font-family: var(--font-display);
+      font-size: 82px;
+      font-weight: 800;
+      color: #f8faff;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.85);
+    }
+    #center-slate p {
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 600;
+      color: #ffd166;
+      margin-top: 22px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div id="vs-viewport">
+    <div id="vs-stage" data-preset="{{PRESET}}">
+      <canvas id="gl-canvas" width="1920" height="1080"></canvas>
+      <div class="studio-vignette"></div>
+
+      <div id="ui-layer" class="vs-layer">
+        <div class="hud-header" id="hud-header">
+          <div>
+            <div class="hud-kicker" id="hud-kicker"></div>
+            <div class="hud-title" id="hud-title"></div>
+          </div>
+          <div class="hud-badge" id="hud-badge"></div>
+        </div>
+        <div id="hud-pills"></div>
+        <div id="center-slate">
+          <div class="hud-badge" id="slate-badge" style="margin-bottom:24px;"></div>
+          <h1 id="slate-title"></h1>
+          <p id="slate-sub"></p>
+        </div>
+      </div>
+
+      <div class="vs-grain"></div>
+      <div id="vs-caption-bar"></div>
+      <div id="vs-guides"></div>
+    </div>
+  </div>
+
+  <div id="vs-hud">
+    <div class="vs-hud-row">
+      <button id="vs-hud-play" class="vs-hud-btn">Play</button>
+      <input id="vs-hud-scrubber" type="range" min="0" max="65" step="0.033" value="0" />
+      <span id="vs-hud-time" class="vs-hud-meta">0.00s / 63.3s</span>
+    </div>
+    <div class="vs-hud-row" style="justify-content: space-between;">
+      <span id="vs-hud-beat" class="vs-hud-meta">Act 1</span>
+      <div style="display:flex; gap:8px;">
+        <button id="vs-hud-captions" class="vs-hud-btn">Captions</button>
+        <button id="vs-hud-guides" class="vs-hud-btn">Safe Guides</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./runtime/videoslater.js"></script>
+  <script src="./timings.js"></script>
+  <script type="module">
+    import * as THREE from "./runtime/three.module.js";
+    import { createAct1 } from "./acts/act1.js";
+    import { createAct2 } from "./acts/act2.js";
+    import { createAct3 } from "./acts/act3.js";
+
+    const timings = window.VS_TIMINGS;
+    const VS = window.VS;
+    const beats = timings.beats;
+
+    // Exact Act boundaries derived from word-synced timings
+    const ACT1_END = beats[1].end; // ~21.82s
+    const ACT2_END = beats[3].end; // ~46.43s
+    const DURATION = timings.duration;
+
+    // --- Pixar-Style Studio WebGL Setup ---
+    const canvas = document.getElementById("gl-canvas");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setSize(1920, 1080, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.24;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05091a);
+    scene.fog = new THREE.FogExp2(0x060b1f, 0.0145);
+
+    const camera = new THREE.PerspectiveCamera(46, 1920 / 1080, 0.1, 260);
+    camera.position.set(0, 2, 18);
+
+    // --- Studio 3-Point + Bioluminescent Lighting Rig (tracks camera along Z corridor) ---
+    const hemiLight = new THREE.HemisphereLight(0x88ccff, 0x1a0b2e, 0.95);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.2);
+    keyLight.position.set(14, 18, 20);
+    scene.add(keyLight);
+
+    const rimCyan = new THREE.PointLight(0x4cc9f0, 42, 65, 1.5);
+    scene.add(rimCyan);
+
+    const rimWarm = new THREE.PointLight(0xff5d8f, 36, 60, 1.5);
+    scene.add(rimWarm);
+
+    // --- Persistent Intracellular Bokeh Atmosphere (spans all 3 Acts: z = +24 to -145) ---
+    function makeGlowSprite() {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      const g = c.getContext("2d");
+      const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(0.35, "rgba(180,235,255,0.55)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const rng = VS.seededRandom(9001);
+    const moteCount = 650;
+    const motePos = new Float32Array(moteCount * 3);
+    const moteCol = new Float32Array(moteCount * 3);
+    const palette = [new THREE.Color(0x4cc9f0), new THREE.Color(0xffd166), new THREE.Color(0x38e4ae), new THREE.Color(0xff5d8f)];
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3 + 0] = (rng() - 0.5) * 48;
+      motePos[i * 3 + 1] = (rng() - 0.5) * 32;
+      motePos[i * 3 + 2] = 24 - rng() * 170;
+      const col = palette[Math.floor(rng() * palette.length)];
+      moteCol[i * 3 + 0] = col.r;
+      moteCol[i * 3 + 1] = col.g;
+      moteCol[i * 3 + 2] = col.b;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
+    moteGeo.setAttribute("color", new THREE.BufferAttribute(moteCol, 3));
+    const moteMat = new THREE.PointsMaterial({
+      size: 0.72,
+      map: makeGlowSprite(),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.58,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const motes = new THREE.Points(moteGeo, moteMat);
+    scene.add(motes);
+
+    // --- Mount All 3 Parallel 3D Acts into One Unified World ---
+    const actContext = { timings, VS, ACT1_END, ACT2_END, DURATION };
+    const act1 = createAct1(THREE, actContext);
+    const act2 = createAct2(THREE, actContext);
+    const act3 = createAct3(THREE, actContext);
+    scene.add(act1.group);
+    scene.add(act2.group);
+    scene.add(act3.group);
+
+    // --- DOM HUD Helpers ---
+    const hudHeader = document.getElementById("hud-header");
+    const hudKicker = document.getElementById("hud-kicker");
+    const hudTitle = document.getElementById("hud-title");
+    const hudBadge = document.getElementById("hud-badge");
+    const hudPills = document.getElementById("hud-pills");
+    const centerSlate = document.getElementById("center-slate");
+    const slateBadge = document.getElementById("slate-badge");
+    const slateTitle = document.getElementById("slate-title");
+    const slateSub = document.getElementById("slate-sub");
+
+    function lerpVec3(a, b, p) {
+      return [VS.lerp(a[0], b[0], p), VS.lerp(a[1], b[1], p), VS.lerp(a[2], b[2], p)];
+    }
+
+    function applyHud(hud) {
+      if (!hud) return;
+      if (hud.headerOpacity !== undefined) hudHeader.style.opacity = String(VS.clamp(hud.headerOpacity));
+      else hudHeader.style.opacity = hud.title ? "1" : "0";
+
+      hudKicker.textContent = hud.kicker || "";
+      hudTitle.textContent = hud.title || "";
+      hudBadge.textContent = hud.badge || "";
+      hudBadge.style.display = hud.badge ? "inline-flex" : "none";
+
+      if (hud.slate && hud.slate.opacity > 0.01) {
+        centerSlate.style.opacity = String(VS.clamp(hud.slate.opacity));
+        slateBadge.textContent = hud.slate.badge || "";
+        slateBadge.style.display = hud.slate.badge ? "inline-flex" : "none";
+        slateTitle.innerHTML = hud.slate.title || "";
+        slateSub.textContent = hud.slate.sub || "";
+      } else {
+        centerSlate.style.opacity = "0";
+      }
+
+      const pills = hud.pills || [];
+      hudPills.innerHTML = pills
+        .filter((p) => (p.opacity ?? 1) > 0.02)
+        .map((p) => {
+          const posStyle = [
+            p.left !== undefined ? `left:${p.left}px;` : "",
+            p.right !== undefined ? `right:${p.right}px;` : "",
+            p.top !== undefined ? `top:${p.top}px;` : "",
+            p.bottom !== undefined ? `bottom:${p.bottom}px;` : "",
+            `opacity:${VS.clamp(p.opacity ?? 1).toFixed(3)};`,
+            `transform:translate3d(${(p.dx || 0).toFixed(1)}px, ${(p.dy || 0).toFixed(1)}px, 0);`,
+          ].join("");
+          return `<div class="studio-pill ${p.color || "cyan"}" style="${posStyle}">${p.title}${p.sub ? `<span class="sub">${p.sub}</span>` : ""}</div>`;
+        })
+        .join("");
+    }
+
+    VS.createTimeline({
+      duration: DURATION,
+      fps: timings.fps || 30,
+      preset: "{{PRESET}}",
+      beats: timings.beats,
+      captions: timings.captions,
+      onRender({ t, beat }) {
+        // Gentle intracellular particle drift
+        motes.rotation.z = t * 0.018;
+        motes.position.y = Math.sin(t * 0.25) * 0.6;
+
+        // Update all 3 Acts (each stays alive and ready across handoff windows)
+        const r1 = act1.update({ t, localT: t, progress: VS.invLerp(0, ACT1_END, t), beat, ...actContext });
+        const r2 = act2.update({ t, localT: Math.max(0, t - ACT1_END), progress: VS.invLerp(ACT1_END, ACT2_END, t), beat, ...actContext });
+        const r3 = act3.update({ t, localT: Math.max(0, t - ACT2_END), progress: VS.invLerp(ACT2_END, DURATION, t), beat, ...actContext });
+
+        // Seamless Camera Flythrough Blending across Act 1 -> Act 2 -> Act 3
+        const blend12 = VS.ease.inOutCubic(VS.invLerp(ACT1_END - 1.2, ACT1_END + 1.2, t));
+        const blend23 = VS.ease.inOutCubic(VS.invLerp(ACT2_END - 1.2, ACT2_END + 1.2, t));
+
+        let camPos, camLook, fov, activeHud;
+        if (t < ACT1_END + 1.2) {
+          camPos = lerpVec3(r1.camPos, r2.camPos, blend12);
+          camLook = lerpVec3(r1.camLook, r2.camLook, blend12);
+          fov = VS.lerp(r1.fov || 46, r2.fov || 46, blend12);
+          activeHud = t < ACT1_END ? r1.hud : r2.hud;
+        } else {
+          camPos = lerpVec3(r2.camPos, r3.camPos, blend23);
+          camLook = lerpVec3(r2.camLook, r3.camLook, blend23);
+          fov = VS.lerp(r2.fov || 46, r3.fov || 46, blend23);
+          activeHud = t < ACT2_END ? r2.hud : r3.hud;
+        }
+
+        camera.position.set(camPos[0], camPos[1], camPos[2]);
+        camera.lookAt(camLook[0], camLook[1], camLook[2]);
+        if (Math.abs(camera.fov - fov) > 0.01) {
+          camera.fov = fov;
+          camera.updateProjectionMatrix();
+        }
+
+        // Studio lights glide along with the camera flythrough
+        keyLight.position.set(camPos[0] + 12, camPos[1] + 14, camPos[2] + 12);
+        rimCyan.position.set(camPos[0] - 10, camPos[1] + 4, camPos[2] - 8);
+        rimWarm.position.set(camPos[0] + 10, camPos[1] - 4, camPos[2] - 10);
+
+        applyHud(activeHud);
+        renderer.render(scene, camera);
+      },
+    });
+  </script>
+</body>
+</html>

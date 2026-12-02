@@ -1,0 +1,87 @@
+1
+00:00:00,250 --> 00:00:03,654
+Four billion years ago, Earth was a lifeless ocean of rock
+
+2
+00:00:03,654 --> 00:00:06,986
+and chemistry. So how did dead molecules spark the very
+
+3
+00:00:06,986 --> 00:00:08,133
+first living cell?
+
+4
+00:00:08,633 --> 00:00:10,681
+Think of soap bubbles forming in water.
+
+5
+00:00:10,841 --> 00:00:14,031
+Certain oily molecules called lipids naturally snap
+
+6
+00:00:14,031 --> 00:00:17,514
+together into hollow spheres, separating an inside from
+
+7
+00:00:17,514 --> 00:00:18,393
+the outside.
+
+8
+00:00:18,843 --> 00:00:22,333
+Deep beneath the ancient sea, hydrothermal vents pumped
+
+9
+00:00:22,333 --> 00:00:25,733
+heat, minerals, and carbon-rich molecules into porous
+
+10
+00:00:25,733 --> 00:00:29,294
+rock, powering chemical reactions that built amino acids
+
+11
+00:00:29,294 --> 00:00:30,171
+and RNA.
+
+12
+00:00:30,621 --> 00:00:34,782
+Unlike modern DNA, RNA can both store instructions and act
+
+13
+00:00:34,782 --> 00:00:38,648
+as a chemical worker. When self-copying RNA strands got
+
+14
+00:00:38,648 --> 00:00:41,972
+trapped inside lipid bubbles, the first protocells were
+
+15
+00:00:41,972 --> 00:00:42,407
+born.
+
+16
+00:00:42,907 --> 00:00:46,374
+Protocells that copied faster and stayed intact outlasted
+
+17
+00:00:46,374 --> 00:00:50,101
+the rest. Over millions of years, chemical competition
+
+18
+00:00:50,101 --> 00:00:53,888
+gave rise to metabolism, DNA, and the ancestor of every
+
+19
+00:00:53,888 --> 00:00:55,398
+living thing on Earth.
+
+20
+00:00:55,898 --> 00:00:58,458
+Life did not appear in a single lightning flash.
+
+21
+00:00:58,618 --> 00:01:01,669
+It emerged step by step when chemistry learned to copy
+
+22
+00:01:01,669 --> 00:01:02,223
+itself.

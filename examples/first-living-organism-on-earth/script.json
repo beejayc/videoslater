@@ -1,0 +1,75 @@
+{
+  "title": "How the First Living Organism Was Born on Earth",
+  "preset": "bio-atlas",
+  "level": "high-school",
+  "fps": 30,
+  "voice": "af_heart",
+  "rigor_notes": [
+    "Life emerged gradually via chemical evolution (lipids, hydrothermal chemistry, RNA, protocells) rather than an instant lightning flash.",
+    "RNA can both store genetic information and catalyze chemical reactions, bridging the chicken-and-egg gap before DNA and proteins."
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "title": "Lifeless Earth",
+      "narration": "Four billion years ago, Earth was a lifeless ocean of rock and chemistry. So how did dead molecules spark the very first living cell?",
+      "pause_after": 0.5,
+      "sfx": [
+        { "type": "swell", "offset": 0.0, "gain": 0.85 },
+        { "type": "chime", "offset": 0.45, "gain": 0.6 }
+      ]
+    },
+    {
+      "id": "anchor",
+      "title": "Self-Assembling Bubbles",
+      "narration": "Think of soap bubbles forming in water. Certain oily molecules called lipids naturally snap together into hollow spheres, separating an inside from the outside.",
+      "pause_after": 0.45,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.75 },
+        { "type": "pop", "offset": 2.9, "gain": 0.9 },
+        { "type": "pop", "offset": 3.4, "gain": 0.7 }
+      ]
+    },
+    {
+      "id": "mechanism_1",
+      "title": "Hydrothermal Vents",
+      "narration": "Deep beneath the ancient sea, hydrothermal vents pumped heat, minerals, and carbon-rich molecules into porous rock, powering chemical reactions that built amino acids and RNA.",
+      "pause_after": 0.45,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.75 },
+        { "type": "swell", "offset": 1.6, "gain": 0.8 },
+        { "type": "tick", "offset": 5.5, "gain": 0.65 }
+      ]
+    },
+    {
+      "id": "mechanism_2",
+      "title": "The RNA Protocell",
+      "narration": "Unlike modern DNA, RNA can both store instructions and act as a chemical worker. When self-copying RNA strands got trapped inside lipid bubbles, the first protocells were born.",
+      "pause_after": 0.5,
+      "sfx": [
+        { "type": "spark", "offset": 0.2, "gain": 0.85 },
+        { "type": "pop", "offset": 5.4, "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "payoff",
+      "title": "From Protocells to LUCA",
+      "narration": "Protocells that copied faster and stayed intact outlasted the rest. Over millions of years, chemical competition gave rise to metabolism, DNA, and the ancestor of every living thing on Earth.",
+      "pause_after": 0.5,
+      "sfx": [
+        { "type": "whoosh", "offset": 0.0, "gain": 0.75 },
+        { "type": "spark", "offset": 4.8, "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Takeaway",
+      "narration": "Life did not appear in a single lightning flash. It emerged step by step when chemistry learned to copy itself.",
+      "pause_after": 1.1,
+      "sfx": [
+        { "type": "chime", "offset": 0.15, "gain": 0.9 },
+        { "type": "swell", "offset": 2.6, "gain": 0.6 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}} — VideoSlater</title>
+  <link rel="stylesheet" href="./runtime/videoslater.css" />
+  <style>
+    /* Topic-specific styles */
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+  </style>
+</head>
+<body>
+  <div id="vs-viewport">
+    <div id="vs-stage" data-preset="{{PRESET}}">
+      <div id="vs-camera" class="vs-camera">
+        <!-- Background / Canvas layer -->
+        <canvas id="bg-canvas" class="vs-layer" width="1920" height="1080"></canvas>
+
+        <!-- Primary SVG / Vector motion layer -->
+        <svg id="scene-svg" class="vs-layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <g id="beat-1-group"></g>
+        </svg>
+
+        <!-- HTML typography / callout overlay layer -->
+        <div id="ui-layer" class="vs-layer">
+          <div id="title-card" class="scene" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 0 140px;">
+            <span class="vs-badge" id="topic-badge">Science Explainer</span>
+            <h1 class="vs-title" id="topic-title" style="font-size: 92px; margin-top: 28px;">{{TITLE}}</h1>
+            <p class="vs-subtitle" id="topic-sub" style="font-size: 34px; margin-top: 20px; max-width: 1100px;">
+              Built with VideoSlater 16:9 Motion Graphics Runtime
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-grain"></div>
+      <div id="vs-caption-bar"></div>
+      <div id="vs-guides"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Browser Preview HUD (automatically hidden during headless rendering) -->
+  <div id="vs-hud">
+    <div class="vs-hud-row">
+      <button id="vs-hud-play" class="vs-hud-btn">Play</button>
+      <input id="vs-hud-scrubber" type="range" min="0" max="60" step="0.033" value="0" />
+      <span id="vs-hud-time" class="vs-hud-meta">0.00s / 60.0s</span>
+    </div>
+    <div class="vs-hud-row" style="justify-content: space-between;">
+      <span id="vs-hud-beat" class="vs-hud-meta">Beat 1/1</span>
+      <div style="display:flex; gap:8px;">
+        <button id="vs-hud-captions" class="vs-hud-btn">Captions</button>
+        <button id="vs-hud-guides" class="vs-hud-btn">Safe Guides</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./runtime/videoslater.js"></script>
+  <script src="./timings.js"></script>
+  <script>
+    const timings = window.VS_TIMINGS || {
+      duration: 6,
+      beats: [{ id: "hook", title: "Hook", start: 0, end: 6 }],
+      captions: [],
+    };
+
+    const titleCard = document.getElementById("title-card");
+    const badge = document.getElementById("topic-badge");
+    const title = document.getElementById("topic-title");
+    const sub = document.getElementById("topic-sub");
+
+    VS.createTimeline({
+      duration: timings.duration,
+      fps: 30,
+      preset: "{{PRESET}}",
+      beats: timings.beats,
+      captions: timings.captions,
+      onRender({ t }) {
+        const s1 = VS.spring(t - 0.1, { stiffness: 170, damping: 16 });
+        const s2 = VS.spring(t - 0.3, { stiffness: 150, damping: 16 });
+        const s3 = VS.spring(t - 0.5, { stiffness: 140, damping: 18 });
+        titleCard.style.opacity = String(VS.sceneFade(t, 0, timings.duration, 0.35, 0.5));
+        VS.setTransform(badge, { y: VS.lerp(28, 0, s1), scale: VS.lerp(0.85, 1, s1), opacity: VS.clamp(s1) });
+        VS.setTransform(title, { y: VS.lerp(42, 0, s2), opacity: VS.clamp(s2) });
+        VS.setTransform(sub, { y: VS.lerp(30, 0, s3), opacity: VS.clamp(s3) });
+      },
+    });
+  </script>
+</body>
+</html>
